@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import { Hero } from '../components/Hero';
+import { About } from '../components/About';
+import { Skills } from '../components/Skills';
+import { Projects } from '../components/Projects';
+import { ArchitectureDiagrams } from '../components/ArchitectureDiagrams';
+import { InteractiveResume } from '../components/InteractiveResume';
+import { Education } from '../components/Education';
+import { Certifications } from '../components/Certifications';
+import { Contact } from '../components/Contact';
+import { Footer } from '../components/Footer';
+---
+
+<Layout>
+  <Navbar client:load />
+  <main className="flex-1">
+    <Hero client:load />
+    <About client:visible />
+    <Skills client:visible />
+    <Projects client:visible />
+    <ArchitectureDiagrams client:visible />
+    <InteractiveResume client:visible />
+    <Education client:visible />
+    <Certifications client:visible />
+    <Contact client:visible />
+  </main>
+  <Footer client:visible />
+</Layout>

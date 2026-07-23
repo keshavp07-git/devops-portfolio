@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="404: Page Not Found | Keshav Prajapati">
+  <main className="min-h-screen flex items-center justify-center bg-apple-bg px-4 py-20">
+    <div className="max-w-md w-full glass-card p-10 rounded-3xl text-center space-y-6 border border-black/5 shadow-apple-lg">
+      <div className="w-16 h-16 rounded-3xl bg-apple-blue/10 text-apple-blue flex items-center justify-center mx-auto text-2xl font-bold">
+        404
+      </div>
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold text-apple-dark">Page Not Found</h1>
+        <p className="text-sm text-apple-gray">
+          The cloud route or page you are looking for does not exist or has been relocated.
+        </p>
+      </div>
+      <a
+        href="/"
+        className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-apple-blue text-white font-medium text-xs hover:bg-apple-blueHover transition-all shadow-apple-md"
+      >
+        Return to Home Page
+      </a>
+    </div>
+  </main>
+</Layout>

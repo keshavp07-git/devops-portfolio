@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Keshav Prajapati | DevOps & Cloud Engineer Portfolio",
+  description = "Official Portfolio of Keshav Prajapati - DevOps & Cloud Engineer specializing in AWS, Kubernetes, GitOps ArgoCD, Terraform IaC, and Serverless Automations.",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://keshavprajapati.dev");
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Keshav Prajapati",
+  "jobTitle": "DevOps & Cloud Engineer",
+  "email": "keshav.prajapati830@gmail.com",
+  "telephone": "+91 9115294619",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "India"
+  },
+  "sameAs": [
+    "https://github.com/keshavp07-git",
+    "https://linkedin.com/in/keshav-prajapati-912bab168"
+  ],
+  "knowsAbout": [
+    "DevOps",
+    "Cloud Computing",
+    "Amazon Web Services (AWS)",
+    "Google Cloud Platform (GCP)",
+    "Kubernetes",
+    "Docker",
+    "ArgoCD",
+    "Terraform",
+    "Jenkins",
+    "GitHub Actions",
+    "Python",
+    "Java"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Inline Script to prevent Theme Flicker -->
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Keshav Prajapati" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="bg-apple-bg dark:bg-apple-darkBg text-apple-dark dark:text-apple-lightText antialiased min-h-screen flex flex-col font-sans transition-colors duration-300">
+    <slot />
+  </body>
+</html>
